@@ -18,7 +18,7 @@
 ## 2. Timeline
 
 1. **Reported:** The call center passes on customer complaints about slowness.
-2. **First checks find nothing:** Logs show no errors. CPU, memory and disk on the application server (Amazon EC2) are normal.
+2. **First checks find nothing:** A production deployment made the same day is the first suspect. Logs show no errors. CPU, memory and disk on the application server (Amazon EC2) are normal.
 3. **Isolation:** The five applications are stopped one at a time, with a one-minute wait after each. The system recovers when the fifth is stopped. The other four run normally without it, and starting it again brings the slowdown back.
 4. **First fix:** The p95 and p99 response times, checked at this point, are poor for the same API and normal for most others, but do not show why. Amazon RDS Performance Insights shows the heaviest queries. They filter on columns without indexes. Indexes are added through database migrations, so that every environment receives them.
 5. **Relief does not last:** Performance improves, then the load rises and the slowdown returns. The team learns that a feed to Amazon Redshift is reading data through this API.
@@ -42,7 +42,7 @@
 
 ### Did Not Go Well:
 
-- The database was examined late, because the first checks looked only at the application server.
+- The same-day deployment drew attention first, so the database was examined late.
 - Response times pointed to the same API, but had no alert and were checked late.
 - Finding the source meant stopping healthy applications in production.
 - The first fix treated the slow queries but not the reason they ran so often.
