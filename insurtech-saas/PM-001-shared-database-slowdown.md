@@ -18,12 +18,13 @@
 ## 2. Timeline
 
 1. **Reported:** The call center passes on customer complaints about slowness.
-2. **First checks find nothing:** A production deployment made the same day is the first suspect. Logs show no errors. CPU, memory and disk on the application server (Amazon EC2) are normal.
-3. **Isolation:** The five applications are stopped one at a time, with a one-minute wait after each. The system recovers when the fifth is stopped. The other four run normally without it, and starting it again brings the slowdown back.
-4. **First fix:** The p95 and p99 response times, checked at this point, are poor for the same API and normal for most others, but do not show why. Amazon RDS Performance Insights shows the heaviest queries. They filter on columns without indexes. Indexes are added through database migrations, so that every environment receives them.
-5. **Relief does not last:** Performance improves, then the load rises and the slowdown returns. The team learns that a feed to Amazon Redshift is reading data through this API.
-6. **Cause found:** A distinctive column in the heavy queries is traced to its entity, and from there to the endpoint that uses it. The endpoint has no pagination and ignores cancellation.
-7. **Resolved:** Pagination and cancellation tokens are added and deployed. The system recovers.
+2. **Release ruled out:** A same-day deployment is rolled back, but the slowdown continues.
+3. **First checks find nothing:** Logs show no errors. CPU, memory and disk on the application server (Amazon EC2) are normal.
+4. **Isolation:** The five applications are stopped one at a time, with a one-minute wait after each. The system recovers when the fifth is stopped. The other four run normally without it, and starting it again brings the slowdown back.
+5. **First fix:** The p95 and p99 response times, checked at this point, are poor for the same API and normal for most others, but do not show why. Amazon RDS Performance Insights shows the heaviest queries. They filter on columns without indexes. Indexes are added through database migrations, so that every environment receives them.
+6. **Relief does not last:** Performance improves, then the load rises and the slowdown returns. The team learns that a feed to Amazon Redshift is reading data through this API.
+7. **Cause found:** A distinctive column in the heavy queries is traced to its entity, and from there to the endpoint that uses it. The endpoint has no pagination and ignores cancellation.
+8. **Resolved:** Pagination and cancellation are deployed. The system recovers; the release is redeployed.
 
 ## 3. Root Cause (Five Whys)
 
