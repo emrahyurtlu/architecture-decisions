@@ -1,6 +1,6 @@
 # Architecture Decisions
 
-Architecture proposals (RFCs) and decision records (ADRs) from projects I have worked on as a software engineer. Each one covers the problem, the options considered, the decision and its trade-offs. Company names are left out.
+Architecture proposals (RFCs), decision records (ADRs) and a postmortem from projects I have worked on as a software engineer. They cover the problem, the options considered, the decision and its trade-offs. Company names are left out.
 
 I am Emrah Yurtlu, a Senior Software Engineer based in Ankara, working mainly with .NET and AWS.
 
@@ -21,12 +21,19 @@ I am Emrah Yurtlu, a Senior Software Engineer based in Ankara, working mainly wi
 | At least 10 to 15 unplanned support questions a day cost the team 30 to 60 minutes of manual SQL work | Offer the recurring checks to AI assistants through a read-only MCP server secured with OAuth 2.0 | [RFC-004](insurtech-saas/RFC-004-mcp-server-for-support-questions.md) · [ADR-004](insurtech-saas/ADR-004-mcp-server-secured-with-oauth.md) |
 | Data sent to a third-party loyalty platform was not idempotent, so customers could receive points twice for the same action, at a cost to the business | Publish customer actions as events through a transactional outbox and AWS SQS, and track processed purchases and installments | [RFC-005](insurtech-saas/RFC-005-event-driven-loyalty-integration.md) · [ADR-005](insurtech-saas/ADR-005-loyalty-events-with-outbox-and-sqs.md) |
 
+**Postmortem**
+
+| Incident | Cause and fix | Document |
+|---|---|---|
+| Five applications became extremely slow for about three hours, with no errors and no alerts | A data feed overloaded the shared database through one API; fixed with indexes, pagination and cancellation tokens | [PM-001](insurtech-saas/PM-001-shared-database-slowdown.md) |
+
 PDF versions are in [`pdf/`](pdf).
 
 ## How to read these documents
 
 - An **RFC** proposes a change and compares the options before a decision is made.
 - An **ADR** records the decision, the expected consequences and, once the work is done, the actual outcomes.
+- A **postmortem** describes an incident, its root cause and what should change, without blaming anyone.
 
 The **EdTech SaaS** documents were written retrospectively. The original discussions took place over email, Slack and team meetings.
 
@@ -34,3 +41,4 @@ The **EdTech SaaS** documents were written retrospectively. The original discuss
 
 - [RFC template](templates/rfc-template.md)
 - [ADR template](templates/adr-template.md)
+- [Postmortem template](templates/postmortem-template.md)
